@@ -181,12 +181,8 @@ HAVING COUNT(*) >2;
 -- find all the users where the user has commented on the first 2 photos and 
 -- the user added more than 2 comments on those photos
 
-SELECT 
-
-
-
-
-
-
-
-
+SELECT  user_id , COUNT(*) as NO_of_comments
+FROM comments
+WHERE photo_id <=50
+GROUP BY user_id
+HAVING COUNT(*)>20;
